@@ -7,7 +7,7 @@ class LineItem(BaseModel):
     description: str
     quantity: Optional[Decimal] = None
     unit_price: Optional[Decimal] = None
-    amount: Decimal
+    amount: Optional[Decimal] = None
  
 class ReceiptData(BaseModel):
     merchant_name : Optional[str] = None
@@ -15,6 +15,6 @@ class ReceiptData(BaseModel):
     sub_total : Optional[Decimal] = None
     total_amount : Optional[Decimal] = None
     tax_amount : Optional[Decimal] = None
-    currency : Optional[str] = None
+    currency : Optional[str] = Field(default=None, pattern=r"^[A-Z]{3}$")
     line_items: list[LineItem] = Field(default_factory=list)
     
