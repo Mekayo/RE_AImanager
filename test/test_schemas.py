@@ -23,17 +23,17 @@ def test_ReceiptData_schema():
     receipt_data = ReceiptData(
         merchant_name="Test Merchant",
         date=datetime.date(2023, 1, 1),
-        sub_total=1000.0,
-        total_amount=1100.0,
-        tax_amount=100.0,
+        sub_total=1000.50,
+        total_amount=1100.50,
+        tax_amount=100.10,
         currency="USD",
-        line_items=[LineItem(description="hamley's Toy", quantity=1, unit_price=10.0, amount=10.0)]
+        line_items=[LineItem(description="hamley's Toy", quantity=10, unit_price=10.0, amount=100.0)]
     )
     assert receipt_data.merchant_name == "Test Merchant"
     assert receipt_data.date == datetime.date(2023, 1, 1)
-    assert receipt_data.sub_total == 1000.0
-    assert receipt_data.total_amount == 1100.0
-    assert receipt_data.tax_amount == 100.0
+    assert receipt_data.sub_total == Decimal("1000.50")
+    assert receipt_data.total_amount == Decimal("1100.50")
+    assert receipt_data.tax_amount == Decimal("100.10")
     assert receipt_data.currency == "USD"
     assert len(receipt_data.line_items) == 1
 
