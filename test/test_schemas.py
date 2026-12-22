@@ -1,6 +1,6 @@
 from pydantic import ValidationError
 from decimal import Decimal
-from app.schemas import LineItem, ReceiptData 
+from RE_AImanager.app.schemas.receipt import LineItem, ReceiptData 
 import pytest
 import datetime
 
