@@ -1,7 +1,7 @@
 from fastapi import HTTPException, APIRouter, status
 
 from app.schemas.auth import userResponse, userLogin, userRegister
-from app.services.auth_services import register_user
+from app.services.auth_services import register_user, login_user
 
 router= APIRouter(prefix="/auth",tags=["Authentication"])
 
@@ -20,4 +20,19 @@ def register(user_data : userRegister):
             detail=result["error"]
         )
 
+    return result
+
+
+@router.post(
+    "/login",
+    response_model=userResponse,
+    status_code=status.HTTP_200_OK
+)
+def login(login_data: userLogin):
+    result = login_user(login_data)
+    
+    if "error" in result:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED
+        )
     return result
