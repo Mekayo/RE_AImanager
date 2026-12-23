@@ -1,9 +1,8 @@
 from pydantic import BaseModel, Field, EmailStr
-
+import uuid
 
 # help 
 class userRegister(BaseModel):
-    id : int 
     username : str = Field(min_length=4, max_length=20)
     email : EmailStr
     password : str =Field(min_length=8, max_length=64)
@@ -13,7 +12,7 @@ class userLogin(BaseModel):
     password : str = Field(min_length=8, max_length=64)
 
 class userResponse(BaseModel):
-    id : int
-    name : str
+    id : uuid.UUID
+    username : str
     email : EmailStr
     

@@ -7,3 +7,4 @@ pytest
 ruff
 email-validator 
 passlib
+pwdlib[argon2]
