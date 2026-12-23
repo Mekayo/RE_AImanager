@@ -1,0 +1,23 @@
+from fastapi import HTTPException, APIRouter, status
+
+from app.schemas.auth import userResponse, userLogin, userRegister
+from app.services.auth_services import register_user
+
+router= APIRouter(prefix="/auth",tags=["Authentication"])
+
+@router.post(
+    "/register",
+    response_model=userResponse,
+    status_code=status.HTTP_201_CREATED
+            )
+def register(user_data : userRegister):
+    
+    result = register_user(user_data)
+
+    if "error" in result:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail=result["error"]
+        )
+
+    return result
