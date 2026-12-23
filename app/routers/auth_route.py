@@ -34,5 +34,6 @@ def login(login_data: userLogin):
     if "error" in result:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED
+            ,detail=result["error"]
         )
     return result
