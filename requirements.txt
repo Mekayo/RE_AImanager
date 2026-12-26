@@ -8,3 +8,5 @@ ruff
 email-validator 
 passlib
 pwdlib[argon2]
+PyJWT
+python-dotenv
