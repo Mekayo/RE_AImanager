@@ -1,7 +1,7 @@
 from app.schemas.auth import userRegister, userLogin,userResponse
 from app.core.security import hash_password, verify_password
 import uuid
-
+from app.core.tokens import create_access_token
 
 user_df={}
 
@@ -37,15 +37,23 @@ def register_user( user_data : userRegister)-> dict:
     }
     
 def login_user(login_data :  userLogin)-> dict :
+    
     user=user_df.get(login_data.email.lower())
     
-    if not user or not verify_password(login_data.password,user["hashed_password"]):
+    if not user or not verify_password(
+        login_data.password,
+        user["hashed_password"]):
+        
         return {"error" : "Invalid credentials"}
     
+    access_token=create_access_token(user["id"])    
+    
     return {
-        "message": "login successful",
         "id": user["id"],
         "username": user["username"],
         "email": user["email"],
+        "access_token": access_token,
+        "token_type": "bearer"
     }    
+    
     

@@ -1,6 +1,6 @@
 from fastapi import HTTPException, APIRouter, status
 
-from app.schemas.auth import userResponse, userLogin, userRegister
+from app.schemas.auth import userResponse, userLogin, userRegister,loginResponse
 from app.services.auth_services import register_user, login_user
 
 router= APIRouter(prefix="/auth",tags=["Authentication"])
@@ -25,7 +25,7 @@ def register(user_data : userRegister):
 
 @router.post(
     "/login",
-    response_model=userResponse,
+    response_model=loginResponse,
     status_code=status.HTTP_200_OK
 )
 def login(login_data: userLogin):

@@ -1,5 +1,7 @@
 from pydantic import BaseModel, Field, EmailStr
 import uuid
+from typing import Literal
+
 
 # help 
 class userRegister(BaseModel):
@@ -15,4 +17,7 @@ class userResponse(BaseModel):
     id : uuid.UUID
     username : str
     email : EmailStr
-    
+
+class loginResponse(userResponse):
+    access_token: str
+    token_type: Literal["bearer"]

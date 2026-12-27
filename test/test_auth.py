@@ -2,6 +2,7 @@ import pytest
 from fastapi.testclient import TestClient
 from app.main import app
 from app.services.auth_services import user_df
+from app.core.tokens import verify_access_token
 
 client = TestClient(app)
 
@@ -92,6 +93,14 @@ def test_login_success(registered_user):
     assert "id" in data
     assert "password" not in data
     assert "hashed_password" not in data
+    assert "access_token" in data
+    assert data["token_type"] == "bearer"
+
+    token = data["access_token"]
+
+    user_id = verify_access_token(token)
+
+    assert str(user_id) == data["id"]
 
 
 def test_wrong_password(registered_user):
