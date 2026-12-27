@@ -3,6 +3,10 @@ from fastapi import HTTPException, APIRouter, status
 from app.schemas.auth import userResponse, userLogin, userRegister,loginResponse
 from app.services.auth_services import register_user, login_user
 
+from fastapi import Depends
+from app.core.dependency import get_current_user
+
+
 router= APIRouter(prefix="/auth",tags=["Authentication"])
 
 @router.post(
@@ -37,3 +41,7 @@ def login(login_data: userLogin):
             ,detail=result["error"]
         )
     return result
+
+@router.get("/me", response_model=userResponse)
+def get_me(current_user : dict =Depends(get_current_user)):
+    return current_user

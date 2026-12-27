@@ -25,7 +25,7 @@ def registered_user():
     assert response.status_code == 201
     return payload
 
-
+# test for successful registration
 def test_register_user():
     response = client.post("/auth/register", json={
         "username": "testman",
@@ -40,7 +40,7 @@ def test_register_user():
     assert "password" not in data
     assert "hashed_password" not in data
 
-
+# test for duplicate email
 def test_duplicate_email(registered_user):
     response = client.post("/auth/register", json={
         "username": "anotheruser",
@@ -50,7 +50,7 @@ def test_duplicate_email(registered_user):
     assert response.status_code == 409
     assert response.json()["detail"] == "email already existed"
 
-
+# 
 def test_duplicate_username(registered_user):
     response = client.post("/auth/register", json={
         "username": registered_user["username"],
@@ -60,7 +60,7 @@ def test_duplicate_username(registered_user):
     assert response.status_code == 409
     assert response.json()["detail"] == "username already existed"
 
-
+# test for invalid email
 def test_invalid_email():
     response = client.post("/auth/register", json={
         "username": "testman",
@@ -70,7 +70,7 @@ def test_invalid_email():
     assert response.status_code == 422
     assert any(err["loc"] == ["body", "email"] for err in response.json()["detail"])
 
-
+# test for if short password
 def test_short_password():
     response = client.post("/auth/register", json={
         "username": "testman",
@@ -80,7 +80,7 @@ def test_short_password():
     assert response.status_code == 422
     assert any(err["loc"] == ["body", "password"] for err in response.json()["detail"])
 
-
+# test for login success
 def test_login_success(registered_user):
     response = client.post("/auth/login", json={
         "email": registered_user["email"],
@@ -102,7 +102,7 @@ def test_login_success(registered_user):
 
     assert str(user_id) == data["id"]
 
-
+# test for wrong password
 def test_wrong_password(registered_user):
     response = client.post("/auth/login", json={
         "email": registered_user["email"],
@@ -111,7 +111,7 @@ def test_wrong_password(registered_user):
     assert response.status_code == 401
     assert response.json()["detail"] == "Invalid credentials"
 
-
+# test for user not found
 def test_user_not_found():
     response = client.post("/auth/login", json={
         "email": "missing@example.com",
@@ -119,3 +119,29 @@ def test_user_not_found():
     })
     assert response.status_code == 401
     assert response.json()["detail"] == "Invalid credentials"
+    
+# profile route test 
+def test_get_profile(registered_user):
+
+    login = client.post("/auth/login", json={
+        "email": registered_user["email"],
+        "password": registered_user["password"]
+    })
+
+    assert login.status_code == 200
+
+    token = login.json()["access_token"]
+
+    response = client.get(
+        "/auth/me",
+        headers={"Authorization": f"Bearer {token}"}
+    )
+
+    assert response.status_code == 200
+
+    data = response.json()
+
+    assert data["email"] == registered_user["email"]
+    assert data["id"] == login.json()["id"]
+    assert "hashed_password" not in data
+    
