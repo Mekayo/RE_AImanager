@@ -1,5 +1,5 @@
 from abc import ABC, abstractmethod
-from RE_AImanager.app.schemas.receipt import ReceiptData
+from app.schemas.receipt import ReceiptData
 
 class BaseExtractor(ABC):
     @abstractmethod

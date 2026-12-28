@@ -2,8 +2,10 @@ from app.schemas.auth import userRegister, userLogin,userResponse
 from app.core.security import hash_password, verify_password
 import uuid
 from app.core.tokens import create_access_token
+import sqlite3
 
 user_df={}
+
 
 def register_user( user_data : userRegister)-> dict:
     email= user_data.email.lower()
